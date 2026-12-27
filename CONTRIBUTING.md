@@ -39,10 +39,10 @@ Node.js 22+ and Docker.
 ```bash
 docker compose up -d          # Postgres on host port 5433
 cp .env.example .env
-npm install
-npm run db:migrate
-npm run db:seed
-npm run dev
+pnpm install
+pnpm run db:migrate
+pnpm run db:seed
+pnpm run dev
 ```
 
 ## Checks
@@ -50,10 +50,10 @@ npm run dev
 Run these before opening a PR:
 
 ```bash
-npm test
-npm run typecheck
-npm run lint
-npm run build
+pnpm test
+pnpm run typecheck
+pnpm run lint
+pnpm run build
 ```
 
 ## Commit style

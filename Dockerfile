@@ -7,41 +7,48 @@
 
 # ---------- dependencies ----------
 # Full install (including dev deps) just so the build has a toolchain. Prisma's
-# postinstall needs the schema, so those files come in before `npm ci`.
+# postinstall needs the schema, so those files come in before `pnpm install --frozen-lockfile`.
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
+RUN npm install -g pnpm@12.15.0
+# A flat node_modules, like the standalone bundle and the CLI stage are merged into.
+ENV pnpm_config_node_linker=hoisted
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY prisma.config.ts ./
 COPY prisma ./prisma
 # prisma.config.ts resolves DATABASE_URL eagerly, and .env is kept out of the
 # build context. `prisma generate` never connects, so a placeholder is enough to
-# get the client (and the postinstall hook) through npm ci.
+# get the client (and the postinstall hook) through pnpm install --frozen-lockfile.
 ENV DATABASE_URL=postgresql://build:build@localhost:5432/build
-RUN npm ci
+RUN pnpm install --frozen-lockfile
 
 # ---------- prisma cli ----------
 # The entrypoint runs `prisma migrate deploy`, but `prisma` is a devDependency,
 # so the traced standalone bundle does not carry it — nor its closure (effect,
 # c12, the schema-engine binaries, ...). Install just the CLI here. There is no
-# package.json in this stage's workdir, so npm resolves only the CLI and its
+# package.json in this stage's workdir, so pnpm resolves only the CLI and its
 # dependencies, not the whole project.
 FROM node:22-alpine AS prisma-cli
 WORKDIR /cli
+RUN npm install -g pnpm@12.15.0
 COPY package.json /tmp/app-package.json
-RUN npm install --no-save --no-audit --no-fund \
+RUN pnpm add --config.node-linker=hoisted --config.dangerously-allow-all-builds=true \
       prisma@$(node -p "require('/tmp/app-package.json').devDependencies.prisma")
 
 # ---------- build ----------
 FROM node:22-alpine AS builder
 WORKDIR /app
+RUN npm install -g pnpm@12.15.0
+# Keep pnpm from relinking the copied node_modules before running scripts.
+ENV pnpm_config_node_linker=hoisted pnpm_config_verify_deps_before_run=false
 ENV NEXT_TELEMETRY_DISABLED=1 \
     DATABASE_URL=postgresql://build:build@localhost:5432/build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # src/generated is gitignored (and excluded from the build context), so the
 # Prisma client is generated here rather than copied.
-RUN npx prisma generate
-RUN npm run build
+RUN pnpm exec prisma generate
+RUN pnpm run build
 
 # ---------- run ----------
 FROM node:22-alpine AS runner

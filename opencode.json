@@ -13,11 +13,11 @@
       "prisma/migrations/**": "ask"
     },
     "bash": {
-      "npm test*": "allow",
-      "npx vitest run*": "allow",
-      "npx prisma generate": "allow",
-      "npm run dev*": "ask",
-      "npm run db:*": "ask"
+      "pnpm test*": "allow",
+      "pnpm exec vitest run*": "allow",
+      "pnpm exec prisma generate": "allow",
+      "pnpm run dev*": "ask",
+      "pnpm run db:*": "ask"
     }
   },
   "command": {
@@ -30,7 +30,7 @@
     "prod-check": {
       "description": "Pre-PR checklist from AGENTS.md",
       "agent": "plan",
-      "template": "Run the four checks from section 7 of AGENTS.md: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. Then run `npm audit --omit=dev`. Then check the changed files for: console.log, commented-out code, missing error or loading states, a schema change without a migration, a user-facing change without a /docs update, secrets in `git diff`. Report pass or fail per item."
+      "template": "Run the four checks from section 7 of AGENTS.md: `pnpm run lint`, `pnpm run typecheck`, `pnpm test`, `pnpm run build`. Then run `npm audit --omit=dev`. Then check the changed files for: console.log, commented-out code, missing error or loading states, a schema change without a migration, a user-facing change without a /docs update, secrets in `git diff`. Report pass or fail per item."
     },
     "ui-check": {
       "description": "Check a page in the browser for layout, responsiveness, accessibility",

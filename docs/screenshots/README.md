@@ -8,7 +8,7 @@ viewport so the grid looks deliberate.
 - **Browser:** Chrome, window 1440 × 900, device pixel ratio 2.
 - **Theme:** dark mode for the dashboard/kanban/timeline trio; light mode for
   the setup screen.
-- **Data:** run `npm run db:seed`, create one project named "Final Year
+- **Data:** run `pnpm run db:seed`, create one project named "Final Year
   Project", add 4 milestones and ~12 tasks, and record one review so the
   progress bars and verdicts have something to show.
 - **Crop:** no browser chrome, no OS dock. Status bars and empty states are

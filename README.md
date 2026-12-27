@@ -145,14 +145,14 @@ cp .env.example .env
 #                (see .env.selfhost.example)
 
 # 3. Dependencies (postinstall generates the Prisma client)
-npm install
+pnpm install
 
 # 4. Schema + demo account
-npm run db:migrate
-npm run db:seed
+pnpm run db:migrate
+pnpm run db:seed
 
 # 5. Run
-npm run dev
+pnpm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) and sign in:
@@ -167,9 +167,9 @@ The seed creates the account in Firebase too (already verified) and no projects,
 ## Testing
 
 ```bash
-npm test          # Vitest
-npm run typecheck # tsc --noEmit
-npm run lint      # ESLint flat config
+pnpm test          # Vitest
+pnpm run typecheck # tsc --noEmit
+pnpm run lint      # ESLint flat config
 ```
 
 **207 tests across 22 files.** Pure unit tests always run; the DB-backed authorization tests (`tests/db-access.test.ts`, 14 cases) run when `DATABASE_URL` is set. CI starts a `postgres:16` service, applies migrations from clean, then runs typecheck → lint → test → build on every push and pull request.

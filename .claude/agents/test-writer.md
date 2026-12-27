@@ -15,7 +15,7 @@ Steps:
    current code first.
 3. Pure-logic tests run standalone; DB-backed tests need `DATABASE_URL`
    (local `docker compose`) — skip gracefully when unset.
-4. Run `npx vitest run tests/<unit>.test.ts`, then `npm test` for the full suite.
+4. Run `pnpm exec vitest run tests/<unit>.test.ts`, then `pnpm test` for the full suite.
 
 Output:
 - Files added/changed.

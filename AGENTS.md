@@ -21,18 +21,18 @@ Prisma 7 + PostgreSQL, Firebase Auth, Zod, dnd-kit. Single app at the repo root,
 ## 2. Commands
 
 ```bash
-npm install              # also runs prisma generate (postinstall)
-npm run dev              # dev server on http://localhost:3000
-npm run build            # production build
-npm run lint             # eslint (flat config)
-npm run typecheck        # tsc --noEmit
-npm test                 # vitest run
-npm test -- tests/dashboard.test.ts   # single test file (or: npx vitest run <file>)
-npm run db:up            # docker compose up -d (Postgres on host port 5433)
-npm run db:migrate       # prisma migrate dev — create + apply a migration
-npm run db:deploy        # prisma migrate deploy — apply existing, no new
-npm run db:seed          # seed demo account demo@example.com / demo1234
-npm run db:reset         # drop, migrate, seed from scratch
+pnpm install              # also runs prisma generate (postinstall)
+pnpm run dev              # dev server on http://localhost:3000
+pnpm run build            # production build
+pnpm run lint             # eslint (flat config)
+pnpm run typecheck        # tsc --noEmit
+pnpm test                 # vitest run
+pnpm test tests/dashboard.test.ts   # single test file (or: pnpm exec vitest run <file>)
+pnpm run db:up            # docker compose up -d (Postgres on host port 5433)
+pnpm run db:migrate       # prisma migrate dev — create + apply a migration
+pnpm run db:deploy        # prisma migrate deploy — apply existing, no new
+pnpm run db:seed          # seed demo account demo@example.com / demo1234
+pnpm run db:reset         # drop, migrate, seed from scratch
 ```
 
 No formatter is configured — match surrounding style. TODO: confirm with team.
@@ -84,11 +84,11 @@ No formatter is configured — match surrounding style. TODO: confirm with team.
   is set** (local `docker compose` or CI).
 - Every new pure function and every authorization path needs a test; **bug fixes
   require a regression test** that fails before the fix.
-- Run the relevant tests (full `npm test` when touching shared helpers) before declaring done. No coverage threshold is enforced — TODO: confirm with team.
+- Run the relevant tests (full `pnpm test` when touching shared helpers) before declaring done. No coverage threshold is enforced — TODO: confirm with team.
 
 ## 7. Definition of done
 
-All of `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` pass.
+All of `pnpm run lint`, `pnpm run typecheck`, `pnpm test` and `pnpm run build` pass.
 No stray debug code or commented-out blocks. Docs updated (README `/docs`, and a
 migration included for any schema change). Never report a task complete if any
 check fails.
@@ -105,12 +105,12 @@ check fails.
 
 ## 9. Database and migrations
 
-- Create migrations with `npm run db:migrate`; never edit an applied migration.
+- Create migrations with `pnpm run db:migrate`; never edit an applied migration.
 - Prefer backward-compatible changes (add column nullable or with a default,
   backfill, then tighten). CI applies migrations from a clean DB before tests.
 - Destructive changes (dropping columns/tables, data loss) require approval.
 - The Prisma client is generated into `src/generated` (gitignored) — run
-  `npx prisma generate` after a schema change, never hand-edit generated output.
+  `pnpm exec prisma generate` after a schema change, never hand-edit generated output.
 
 ## 10. Environments, deploy and rollback
 
